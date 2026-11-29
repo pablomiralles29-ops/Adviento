@@ -1919,6 +1919,7 @@ window.ADV = (function(){
       requestAnimationFrame(paso);
     }
     requestAnimationFrame(paso);
+    const COR_RENO = ["❤️","🧡","💛","💚","💙","💜","🩷","🤍","💖","✨"];
     paseo.addEventListener("click", () => {
       salto.animate([{transform:"translateY(0)"},{transform:"translateY(-46px) rotate(-8deg)",offset:.45},
         {transform:"translateY(0)",offset:.85},{transform:"translateY(-6px)",offset:.93},{transform:"translateY(0)"}],
@@ -1926,7 +1927,7 @@ window.ADV = (function(){
       try { navigator.vibrate && navigator.vibrate(20); } catch(e){}
       const r = rectDe(paseo);
       for (let i=0;i<6;i++){
-        const s = document.createElement("span"); s.className = "fx-p"; s.textContent = ["❤️","💛","✨"][i%3];
+        const s = document.createElement("span"); s.className = "fx-p"; s.textContent = COR_RENO[Math.floor(Math.random()*COR_RENO.length)];
         s.style.fontSize = (13 + Math.random()*8) + "px";
         s.style.left = (r.left + r.width/2) + "px"; s.style.top = r.top + "px"; s.style.zIndex = 5;
         document.body.appendChild(s);
