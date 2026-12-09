@@ -497,6 +497,13 @@
   .postal-para{margin-top:8px;font-size:.62rem;letter-spacing:.08em;color:#7a6650;
     border-top:1px solid rgba(122,102,80,.4);padding-top:5px}
   .postal-pista{text-align:center;font-size:.8rem;opacity:.65;margin-top:8px}
+  .postal-larga .postal-in{aspect-ratio:3/5}
+  .postal-larga .postal-frente{display:flex;align-items:center;background:linear-gradient(180deg,#7d9bd0 0,#e9a98d 30%,#c9b8c6 48%,#4f6f98 70%,#2f4870 100%)}
+  .postal-larga .postal-frente svg{height:auto}
+  .postal-larga .postal-texto{font-size:.94rem;line-height:1.18}
+  .postal-larga .postal-dorso{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .postal-larga .postal-dorso::after{content:"desliza ↓";position:sticky;bottom:-12px;display:block;text-align:center;font:700 .6rem "DM Sans",sans-serif;letter-spacing:.1em;color:#a08a60;
+    background:linear-gradient(transparent,#fbf7ee 60%);padding:14px 0 4px;margin:0 -14px -12px}
 
   /* =================== PREGUNTA DEL DÍA =================== */
   .pregunta{margin:16px 0 4px;padding:14px 14px 12px;border-radius:12px;background:rgba(47,111,176,.08);border:1px solid rgba(47,111,176,.25);text-align:center}
@@ -2510,6 +2517,7 @@ window.ADV = (function(){
     w.querySelector(".postal-texto").textContent = p.texto || "";
     w.querySelector(".postal-firma").textContent = p.firma || "";
     w.querySelector(".postal-para").textContent = p.para || "";
+    if (p.larga) w.classList.add("postal-larga");
     const vuelta = () => w.classList.toggle("girada");
     w.querySelector(".postal-in").addEventListener("click", vuelta);
     w.querySelector(".postal-in").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vuelta(); } });
