@@ -3215,7 +3215,7 @@ window.ADV = (function(){
       } else if (d.vale) lista.push({id:"v"+n, n, tipo:d.tipoVale, texto:rellenar(d.valeCartera || d.vale,n)});
       if (d.videoclub) {
         const g0 = leerVideoclub(n), P = d.videoclub.pelis || [], g = Array.isArray(g0) ? g0 : g0 && g0.lista;
-        if (g && g.length) { const ns = g.map(i => i === -1 ? g0.otra : (P[i] || {}).t).filter(Boolean);
+        if (g && g.length) { const ns = g.map(i => i < 0 ? (g0.otras || [g0.otra])[-i - 1] : (P[i] || {}).t).filter(Boolean);
           lista.push({id:"v"+n, n, tipo:"cine", texto:`Maratón de pelis en Nojavidad: ${ns.slice(0,-1).join(", ")} y ${ns.at(-1)} 🍿`}); }
         else lista.push({id:"v"+n, n, texto:"Videoclub: ¡aún no has elegido tus pelis! 📼", pendiente:true});
       }
@@ -3965,8 +3965,8 @@ window.ADV = (function(){
   }
   function crearVideoclub(cfg, n){
     const pelis = cfg.pelis || [], max = cfg.elegir || 3;
-    let otra = "";
-    const peli = i => i === -1 ? {t: otra || "Otra peli", e:"✍️", c:"#2b2b2b"} : pelis[i];
+    let otras = [];
+    const peli = i => i < 0 ? {t: otras[-i - 1] || "Otra peli", e:"✍️", c:"#2b2b2b"} : pelis[i];
     const w = el("div","vc");
     w.innerHTML = `
       <div class="vc-letrero"><span class="vc-n1">VIDEOCLUB</span><span class="vc-n2">Nojavidad</span><span class="vc-abierto">● ABIERTO 24 H</span></div>
@@ -4002,14 +4002,15 @@ window.ADV = (function(){
     const blanca = el("button","vc-vhs vc-blanca"); blanca.type = "button"; blanca.setAttribute("aria-label","Otra peli");
     blanca.innerHTML = `<span class="vc-top">VHS</span><span class="vc-etq"><span class="vc-tit">¿Otra?</span></span><span class="vc-ico">✍️</span>`;
     blanca.onclick = () => {
-      if (elegidas.includes(-1)) { tocar(-1); return; }
-      if (elegidas.length >= max) { tocar(-1); return; }
-      formOtra.hidden = false; inpOtra.value = otra; setTimeout(() => inpOtra.focus(), 50);
+      if (elegidas.length >= max) { bolsa.animate([{transform:"none"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:280});
+        pie.textContent = `Solo caben ${max}… quita una de tu alquiler para añadir otra 😉`; return; }
+      formOtra.hidden = false; inpOtra.value = ""; setTimeout(() => inpOtra.focus(), 50);
       formOtra.scrollIntoView({block:"center", behavior:"smooth"});
     };
     filas[1].append(blanca);
     const anadirOtra = () => { const t = inpOtra.value.trim(); if (!t) { inpOtra.focus(); return; }
-      otra = t; formOtra.hidden = true; blanca.querySelector(".vc-tit").textContent = t; tocar(-1); };
+      if (elegidas.some(i => i < 0 && otras[-i - 1].toLowerCase() === t.toLowerCase())) { formOtra.hidden = true; return; }
+      otras.push(t); formOtra.hidden = true; tocar(-otras.length); };
     formOtra.querySelector(".vc-otra-ok").onclick = anadirOtra;
     inpOtra.addEventListener("keydown", e => { if (e.key === "Enter") anadirOtra(); });
     formOtra.querySelector(".vc-otra-no").onclick = () => { formOtra.hidden = true; };
@@ -4026,7 +4027,6 @@ window.ADV = (function(){
       alquilar.disabled = elegidas.length < max;
       bolsa.classList.toggle("completa", elegidas.length === max);
       lomos.forEach((b,i) => b.classList.toggle("fuera", elegidas.includes(i)));
-      blanca.classList.toggle("fuera", elegidas.includes(-1));
     }
     function volar(desde, hasta, i){
       if (reduce) return;
@@ -4045,8 +4045,8 @@ window.ADV = (function(){
         if (elegidas.length >= max) { bolsa.animate([{transform:"none"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:280});
           pie.textContent = `Solo caben ${max}… quita una de tu alquiler para cambiarla 😉`; return; }
         elegidas.push(i); pitido(1900,.07,.1);
-        (i === -1 ? blanca : lomos[i]).animate([{transform:"translateY(0)"},{transform:"translateY(-16px) rotate(-3deg)"},{transform:"translateY(0)"}],{duration:300});
-        volar(i === -1 ? blanca : lomos[i], huecos.children[elegidas.length-1] || huecos, i);
+        (i < 0 ? blanca : lomos[i]).animate([{transform:"translateY(0)"},{transform:"translateY(-16px) rotate(-3deg)"},{transform:"translateY(0)"}],{duration:300});
+        volar(i < 0 ? blanca : lomos[i], huecos.children[elegidas.length-1] || huecos, i);
         try { navigator.vibrate && navigator.vibrate(12); } catch(e){}
       }
       pie.textContent = elegidas.length === max ? "¡Perfecto! Dale a Alquilar 📼" : "Toca una cinta para alquilarla";
@@ -4077,13 +4077,13 @@ window.ADV = (function(){
       a.href = "https://wa.me/?text=" + encodeURIComponent(`📼 Mis ${nombres.length} pelis para el maratón de Nojavidad: ${txt} 🍿`); a.target = "_blank"; a.rel = "noopener";
       const c = el("button","b-repetir","↺ Cambiar mi elección"); c.type = "button";
       c.onclick = () => { try { localStorage.removeItem(`adviento-videoclub-${ANIO}-${n}`); } catch(e){} elegidas = []; cajaT.classList.remove("on"); ticket.innerHTML = "";
-        otra = ""; blanca.querySelector(".vc-tit").textContent = "¿Otra?";
+        otras = [];
         tienda.hidden = false; bolsa.hidden = false; pintarBolsa(); pie.textContent = "Toca una cinta para alquilarla"; actualizarCartera(); };
       pie.append(a, c);
     }
     alquilar.onclick = async () => {
       const lista = elegidas.slice();
-      try { localStorage.setItem(`adviento-videoclub-${ANIO}-${n}`, JSON.stringify({lista, otra})); } catch(e){}
+      try { localStorage.setItem(`adviento-videoclub-${ANIO}-${n}`, JSON.stringify({lista, otras})); } catch(e){}
       alquilar.disabled = true; pie.textContent = "";
       // el lector "pita" cada cinta
       for (let k = 0; k < lista.length; k++) { const h = huecos.children[k]; h.classList.add("pita"); pitido(2200,.08,.12); await esperar(reduce ? 0 : 320); }
@@ -4099,7 +4099,7 @@ window.ADV = (function(){
       botonesFinal(lista);
     };
     const g0 = leerVideoclub(n), guardada = Array.isArray(g0) ? g0 : g0 && g0.lista;
-    if (g0 && g0.otra) { otra = g0.otra; blanca.querySelector(".vc-tit").textContent = otra; }
+    if (g0) otras = g0.otras || (g0.otra ? [g0.otra] : []);
     if (guardada && guardada.length) { elegidas = guardada.slice(); tienda.hidden = true; bolsa.hidden = true; cajaT.classList.add("on"); hacerTicket(guardada); botonesFinal(guardada); }
     else { pintarBolsa(); pie.textContent = "Toca una cinta para alquilarla"; }
     return w;
@@ -6619,7 +6619,7 @@ window.ADV = (function(){
     if ((n = diaDe(d => d.escalada))) R.naranjo = L(`adviento-naranjo-${ANIO}-${n}`) === "1" ? ((C.dias[n].escalada || {}).altura || 2519) : 0;
     if ((n = diaDe(d => d.federico))) R.fede = L(`adviento-fede-${ANIO}-${n}-r`);
     if ((n = diaDe(d => d.videoclub))) { const g0 = leerVideoclub(n), P = C.dias[n].videoclub.pelis || [], g = Array.isArray(g0) ? g0 : g0 && g0.lista;
-      if (g && g.length) R.pelis = g.map(i => i === -1 ? {t: g0.otra, e: "📼"} : P[i]).filter(x => x && x.t); }
+      if (g && g.length) R.pelis = g.map(i => i < 0 ? {t: (g0.otras || [g0.otra])[-i - 1], e: "📼"} : P[i]).filter(x => x && x.t); }
     if ((n = diaDe(d => d.ruleta))) { const g = J(`adviento-ruleta-${ANIO}-${n}`, null); if (g) R.masaje = g.v + " " + ((C.dias[n].ruleta || {}).unidad || "minutos de masaje"); }
     R.juegos = Object.keys(C.dias || {}).map(Number).filter(k => { const v = J(`adviento-juego-${ANIO}-${k}`, null); return v && v.ganado; }).length;
     const vales = valesDesbloqueados().filter(v => !v.pendiente);
