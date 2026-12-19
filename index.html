@@ -865,6 +865,29 @@
   .doble-lista .ticket{width:100%;text-align:left;border:0;font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
   .carta .doble-conf{text-align:center;font-size:.9rem;margin:12px 0 4px;font-style:italic}
   .doble-planto{margin-top:10px}
+  .dn-prob{margin:14px auto 6px;max-width:340px;padding:14px 14px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(246,227,176,.18)}
+  .dn-prob[hidden]{display:none}
+  .dn-p-tit{font-size:.88rem;font-weight:700;margin-bottom:8px}
+  .dn-p-num{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:6px}
+  .dn-p-num>span{display:flex;flex-direction:column;align-items:center;line-height:1;font-family:"Fraunces",Georgia,serif;font-size:1rem;min-width:84px}
+  .dn-p-num b{font-size:2.3rem;font-weight:700;font-variant-numeric:tabular-nums;transition:transform .2s}
+  .dn-p-num small{font-family:"DM Sans",sans-serif;font-size:.9rem;margin-top:4px;opacity:.9}
+  .dn-p-x2{color:#f3cf6e}.dn-p-dia{color:#ff8a8a}
+  .dn-p-x2 b{transform:scale(calc(.8 + var(--k,.5) * .5))}.dn-p-dia b{transform:scale(calc(1.3 - var(--k,.5) * .5))}
+  .dn-p-vs{font-size:.75rem!important;opacity:.6}
+  .dn-p-num i{font-style:normal;display:flex;align-items:baseline;gap:2px;font-size:1.2rem;font-weight:700}
+  .dn-rango{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:10px;margin:10px 0 4px;outline:none;cursor:pointer;
+    background:linear-gradient(90deg,#e0bd6a 0,#f3cf6e var(--v,50%),#8f2633 var(--v,50%),#c0392b 100%);box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+  .dn-rango::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;border-radius:50%;border:3px solid #fff4dc;
+    background:radial-gradient(circle at 35% 30%,#fff3cf,#e0bd6a 55%,#9c7426);box-shadow:0 4px 12px rgba(0,0,0,.45)}
+  .dn-rango::-moz-range-thumb{width:34px;height:34px;border-radius:50%;border:3px solid #fff4dc;background:radial-gradient(circle at 35% 30%,#fff3cf,#e0bd6a 55%,#9c7426)}
+  .dn-duda .dn-rango{animation:dnTiembla .16s linear infinite}
+  .dn-duda .dn-p-frase{color:#ffb3b3!important}
+  @keyframes dnTiembla{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px) rotate(-.4deg)}75%{transform:translateX(2px) rotate(.4deg)}}
+  .dn-p-eje{display:flex;justify-content:space-between;font-size:.62rem;opacity:.55}
+  .carta .dn-p-frase{margin:8px 0 0;font-weight:700;font-size:.95rem;color:#fff4dc}
+  .dn-apuesta{display:inline-block;margin:-4px auto 6px;padding:4px 12px;border-radius:999px;background:rgba(246,227,176,.12);font-size:.78rem;font-weight:700;letter-spacing:.04em}
+  .carta .dn-coment{text-align:center;font-style:italic;font-size:.92rem;margin:2px 0 10px;color:#f6e3b0}
   .carta .doble-res{text-align:center;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.1rem;margin:8px 0 12px}
   .moneda-esc{perspective:600px;height:170px;display:grid;place-items:end center}
   .moneda{position:relative;width:96px;height:96px;transform-style:preserve-3d}
@@ -1672,6 +1695,78 @@
   .carta .vale.vale-loteria{background:linear-gradient(135deg,#b3262b,#7a1218);outline-color:#b3262b}
   .vl-gordo{display:table;margin:2px auto 8px;padding:3px 10px;border-radius:999px;background:#f3d27a;color:#5a1a10;font:900 .72rem "DM Sans",sans-serif;letter-spacing:.08em}
   .ticket.t-loteria{background:#b3262b}
+  /* ===== Vale secreto del huevo ===== */
+  .carta .vale.vale-huevo,.vale.vale-huevo{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#3b2a63,#1c1233 70%);color:#f8e7b5;border:1px solid #7c62b8;outline-color:#a98be0}
+  .vale-huevo .v-cab{color:#d9c2ff;letter-spacing:.18em;position:relative}
+  .vale-huevo strong{position:relative;color:#fff3d0}
+  .vale-huevo .v-meta{position:relative;color:#cdb8f5}
+  .hv .vale{display:block;box-sizing:border-box;max-width:330px;margin:6px auto 4px;padding:20px 16px 16px;border-radius:12px;border:2px dashed rgba(217,194,255,.5);outline:6px solid #1c1233}
+  .vale-huevo .v-cab{display:block;font-size:.62rem;font-weight:800;margin-bottom:8px}
+  .vale-huevo .v-meta{display:block;font-size:.68rem;margin-top:8px;opacity:.9}
+  .vh-sello{position:absolute;right:8px;top:6px;padding:3px 8px;border:2px solid #e05a7a;color:#ff8aa5;border-radius:6px;font:800 .5rem "DM Sans",sans-serif;letter-spacing:.18em;transform:rotate(8deg);opacity:.8}
+  .vh-motas{position:absolute;inset:0;pointer-events:none}
+  .vh-motas i{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffd36b;box-shadow:0 0 6px #ffd36b;animation:vhBrilla 3s ease-in-out infinite}
+  .ticket.t-huevo{background:#3b2a63}
+  @keyframes vhBrilla{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
+
+  /* ===== Overlay del huevo ===== */
+  .hv{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(80,50,140,.85),rgba(10,6,24,.96) 70%);animation:ckEntra .4s ease;overflow-y:auto}
+  .hv-in{width:min(360px,92vw);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:#f8e7b5;padding:30px 0}
+  .hv-kick{font:800 .68rem "DM Sans",sans-serif;letter-spacing:.24em;color:#cdb8f5}
+  .hv-huevo{position:relative;width:150px;height:150px;border:0;background:none;cursor:pointer;font-size:7rem;line-height:1;animation:hvBaila 1.6s ease-in-out infinite}
+  .hv-huevo.g1{animation:hvGolpe .3s}.hv-huevo.g2{animation:hvGolpe .3s;filter:drop-shadow(0 0 12px #ffd36b)}
+  .hv-mitad,.hv-pollito{position:absolute;inset:0;display:grid;place-items:center;transition:transform .6s cubic-bezier(.2,1.4,.4,1),opacity .4s}
+  .hv-pollito{opacity:0;transform:scale(.4)}
+  .hv.abierto .hv-huevo{animation:none}
+  .hv.abierto .hv-mitad{opacity:0;transform:translateY(-40px) rotate(-30deg) scale(1.2)}
+  .hv.abierto .hv-pollito{opacity:1;transform:scale(.8)}
+  .hv.abierto .hv-huevo{height:120px}
+  .hv-toca{margin:0;font-weight:700;color:#fff3d0;min-height:1.3em}
+  .hv-premio{width:100%}
+  .hv-premio h2{font:italic 700 1.7rem/1.1 "Fraunces",Georgia,serif;margin:0 0 6px;color:#fff;animation:ckPop .5s}
+  .hv-premio p{margin:0 0 12px;color:#e3d4ff;font-size:.95rem}
+  .hv-premio .vale{animation:ckPop .6s .15s both;text-align:center}
+  .hv-ok{margin-top:6px;border:0;border-radius:14px;padding:13px 22px;font:800 1rem "DM Sans",sans-serif;color:#1c1233;background:linear-gradient(180deg,#ffe08a,#d9a93f);cursor:pointer}
+  @keyframes hvBaila{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  @keyframes hvGolpe{0%{transform:scale(1)}30%{transform:scale(.88) rotate(-10deg)}60%{transform:scale(1.08) rotate(8deg)}100%{transform:scale(1)}}
+
+  /* ===== Candado del resumen ===== */
+  .rk{position:fixed;inset:0;z-index:93;display:grid;place-items:center;background:radial-gradient(130% 90% at 50% 30%,#3a1430,#12071a 70%);color:#fff;animation:ckEntra .45s ease;overflow-y:auto}
+  .rk-x{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:1rem;cursor:pointer}
+  .rk-in{width:min(360px,90vw);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:40px 0}
+  .rk-regalo{position:relative;width:130px;height:130px;display:grid;place-items:center;font-size:5.5rem;animation:ckFlota 3s ease-in-out infinite}
+  .rk-candado{position:absolute;right:4px;bottom:4px;font-size:2.6rem;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+  .rk.ok .rk-candado{transform:translate(20px,-60px) rotate(30deg) scale(1.3);opacity:0;transition:transform .7s,opacity .7s .3s}
+  .rk.ok .rk-caja{animation:hvGolpe .5s}
+  .rk-kick{font:800 .68rem "DM Sans",sans-serif;letter-spacing:.26em;color:#ffb3d1}
+  .rk h2{font:italic 700 2.2rem/1 "Fraunces",Georgia,serif;margin:0}
+  .rk p{margin:0;line-height:1.45;color:#f4dbe8}
+  .rk-form{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:10px}
+  .rk-input{width:100%;box-sizing:border-box;padding:14px 16px;border-radius:14px;border:2px solid rgba(255,179,209,.4);background:rgba(255,255,255,.08);color:#fff;
+    font:700 1.1rem "DM Sans",sans-serif;text-align:center;letter-spacing:.08em;outline:none}
+  .rk-input:focus{border-color:#ff8ab8;background:rgba(255,255,255,.12)}
+  .rk-btn{border:0;border-radius:14px;padding:14px;font:800 1.05rem "DM Sans",sans-serif;color:#fff;background:linear-gradient(90deg,#e0457b,#ff7a59);box-shadow:0 8px 22px rgba(224,69,123,.4);cursor:pointer}
+  .rk-msg{min-height:1.4em;font-weight:700;color:#ffd36b!important;white-space:pre-line}
+  .rk-prueba{font-size:.72rem;opacity:.6;margin-top:8px!important}
+
+  /* ===== Diapositivas nuevas del resumen ===== */
+  .rs-huevo{background-image:linear-gradient(150deg,#2a1a4d,#5b3a9a 50%,#241540)}
+  .rs-check{display:flex;align-items:center;gap:14px;margin:18px 0 10px;padding:14px 20px;border-radius:18px;background:rgba(255,255,255,.12)}
+  .rs-check b{font:800 1.5rem "DM Sans",sans-serif}
+  .rs-caja-check{width:54px;height:54px;border-radius:12px;border:4px solid #fff;display:grid;place-items:center;flex:0 0 auto}
+  .rs-caja-check i{font-style:normal;font:900 2.2rem/1 "DM Sans",sans-serif;color:#7ee2a8;transform:scale(0);opacity:0}
+  .rs-check.si .rs-caja-check{border-color:#7ee2a8;background:rgba(126,226,168,.15)}
+  .rs-check.si .rs-caja-check i{animation:rsTic .5s 1.6s cubic-bezier(.2,1.8,.4,1) forwards}
+  .rs-check.no{opacity:.85}.rs-check.no b{color:#ffc4c4}
+  @keyframes rsTic{to{transform:scale(1);opacity:1}}
+  .rs-confesion{background-image:linear-gradient(150deg,#3a0a1a,#8f2633 50%,#2a0712)}
+  .rs-trampa{display:flex;flex-direction:column;align-items:center;margin:10px 0 2px}
+  .rs-trampa small{font-size:.8rem;opacity:.8;font-weight:700}
+  .rs-trampa b{font:900 3.6rem/1.05 "DM Sans",sans-serif}
+  .rs-tachado{position:relative;color:#ffd36b}
+  .rs-tachado::after{content:"";position:absolute;left:-8px;right:-8px;top:52%;height:6px;border-radius:4px;background:#ff4d6d;transform:scaleX(0);transform-origin:left;animation:rsTacha .6s 2.6s ease-out forwards}
+  .rs-trampa.real b{color:#7ee2a8;font-size:4.4rem}
+  @keyframes rsTacha{to{transform:scaleX(1) rotate(-4deg)}}
   /* ===== 25 DIC · CHECK-IN ===== */
   .ck{position:fixed;inset:0;z-index:92;display:flex;flex-direction:column;color:#14213d;font-family:"DM Sans",system-ui,sans-serif;
     background:linear-gradient(180deg,#bfe0ff 0%,#e4f1ff 45%,#fde9f1 100%);animation:ckEntra .45s cubic-bezier(.2,1,.4,1)}
@@ -2147,7 +2242,7 @@ window.ADV = (function(){
     b.innerHTML = 'MODO PRUEBA · todas abiertas <button type="button">↺ Cerrar todas</button>';
     b.querySelector("button").onclick = () => {
       abiertas = []; guardar();
-      try { Object.keys(localStorage).filter(k => /^adviento-(ruleta|juego|rasca|doble|cartas|taco|videoclub|fede|naranjo|arbol|hecho|galleta|quiz|maleta|abrazo|loteria|maki|pelusa|medianoche|resumen|checkin|besosvuelo)-/.test(k)).forEach(k => localStorage.removeItem(k)); } catch(e){}
+      try { Object.keys(localStorage).filter(k => /^adviento-(ruleta|juego|rasca|doble|cartas|taco|videoclub|fede|naranjo|arbol|hecho|galleta|quiz|maleta|abrazo|loteria|maki|pelusa|medianoche|resumen|resumenok|huevo|checkin|besosvuelo)-/.test(k)).forEach(k => localStorage.removeItem(k)); } catch(e){}
       canjeados = []; guardarCanj();
       document.querySelectorAll(".puerta.abierta").forEach(p => p.classList.remove("abierta","instant"));
       actualizarCartera();
@@ -3225,6 +3320,7 @@ window.ADV = (function(){
                      : {id:"r"+n, n, texto:"Ruleta del masaje: ¡aún no la has girado! 🎡", pendiente:true});
       }
     }
+    if (typeof huevoEncontrado === "function" && huevoEncontrado()) lista.push({id: "huevo", n: "🥚", tipo: "huevo", texto: huevoTexto()});
     const dn = leerDoble();
     if (dn && dn.id) lista.forEach(v => { if (v.id === dn.id && !v.pendiente) v.extra = dn.res === "x2" ? "x2" : "pierde"; });
     return lista;
@@ -3704,15 +3800,21 @@ window.ADV = (function(){
   function crearDobleNada(n){
     const w = el("div","doble");
     w.append(el("div","doble-tit","🎲 ¿Doble o nada?"),
-      el("p","doble-exp","Elige uno de tus vales y juégatelo a cara o cruz.\nSi sale ×2, lo duplicas. Si sale 😈… pasa a ser un vale para mí, y me lo haces tú a mí 😏\nSolo hay un intento."));
+      el("p","doble-exp","Elige uno de tus vales y juégatelo a cara o cruz.\nSi sale ×2, lo duplicas. Si sale 😈… pasa a ser un vale para mí, y me lo haces tú a mí 😏\nY como confío en ti, la probabilidad la eliges tú 😇\nSolo hay un intento."));
     const zona = el("div","doble-zona"); w.append(zona);
     const moneda = () => { const m = el("div","moneda"); m.innerHTML = `<div class="mo-cara mo-x2">×2</div><div class="mo-cara mo-diablo">😈</div>`; return m; };
     function resultado(st){
       zona.innerHTML = "";
       if (st.plantado) { zona.append(el("p","doble-res","Te plantaste 😌 Tus vales se quedan como estaban.")); return; }
       const lista = valesDesbloqueados(), v = lista.find(x => x.id === st.id) || {texto: st.txt, n: "?"};
-      const gana = st.res === "x2";
+      const gana = st.res === "x2", pc = st.pct;
       zona.append(el("p","doble-res", gana ? "¡Ha salido ×2! Vale duplicado ✨" : "Ha salido 😈… mala suerte"));
+      if (pc != null) {
+        zona.append(el("div","dn-apuesta", `Tu apuesta: ${pc} % de ×2`));
+        const coment = gana ? (pc <= 40 ? `Con solo un ${pc} %… el universo premia a las buenas 😇` : pc >= 70 ? "Has tenido suerte… esta vez 😏" : "La suerte está de tu lado ✨")
+                            : (pc >= 70 ? `¿Con un ${pc} % y has perdido? Qué cosas tiene la vida… 🤭` : pc <= 40 ? "Eras buena y aun así… la vida es injusta 🥲" : "La moneda ha hablado 😈");
+        zona.append(el("p","dn-coment", coment));
+      }
       const t = el("div","doble-vale " + (gana ? "dv-x2" : "dv-pierde"));
       t.append(el("small",null, gana ? "VALE DUPLICADO" : "VALE PARA TU CHICO"), el("strong",null, st.txt), el("span","dv-sello", gana ? "DUPLICADO ✨" : "Mala suerte 😏"));
       zona.append(t);
@@ -3730,17 +3832,38 @@ window.ADV = (function(){
         const dia = el("div","ticket-dia"); dia.append(ICONO_VALE[v.tipo] || "Día", el("b",null,String(v.n)));
         t.append(dia, el("div","ticket-txt",v.texto));
         t.onclick = () => { lista.querySelectorAll(".ticket").forEach(x => x.classList.remove("elegido")); t.classList.add("elegido"); sel = v;
-          conf.textContent = `Te juegas: «${v.texto}»`; lanzar.disabled = false; };
+          conf.textContent = `Te juegas: «${v.texto}»`; lanzar.disabled = false;
+          if (prob.hidden) { prob.hidden = false; prob.animate([{opacity:0, transform:"translateY(10px)"},{opacity:1, transform:"none"}],{duration:400}); } };
         lista.append(t);
       });
       const conf = el("p","doble-conf","Toca el vale que te quieres jugar 👆");
       const lanzar = el("button","boton-girar","🪙 ¡Lanzar la moneda!"); lanzar.type = "button"; lanzar.disabled = true;
       const planto = el("button","btn-juego claro doble-planto","Me planto"); planto.type = "button";
-      zona.append(lista, conf, lanzar, planto);
+      // la probabilidad la elige ella… (shhh: en realidad se usa la contraria)
+      const prob = el("div","dn-prob"); prob.hidden = true;
+      prob.innerHTML = `<div class="dn-p-tit">¿Qué probabilidad quieres de que salga ×2?</div>
+        <div class="dn-p-num"><span class="dn-p-x2"><i><b>50</b>%</i><small>×2</small></span><span class="dn-p-vs">vs</span><span class="dn-p-dia"><i><b>50</b>%</i><small>😈</small></span></div>
+        <input type="range" min="0" max="100" step="1" value="50" class="dn-rango" aria-label="Probabilidad de que salga ×2">
+        <div class="dn-p-eje"><span>0 %</span><span>50 %</span><span>100 %</span></div>
+        <p class="dn-p-frase">Lo dejamos a la suerte ⚖️</p>`;
+      const rango = prob.querySelector(".dn-rango"), bX2 = prob.querySelector(".dn-p-x2 b"), bDia = prob.querySelector(".dn-p-dia b"), frase = prob.querySelector(".dn-p-frase");
+      let pct = 50, ultFrase = "";
+      const pintarProb = () => {
+        pct = +rango.value; bX2.textContent = pct; bDia.textContent = 100 - pct;
+        rango.style.setProperty("--v", pct + "%");
+        const f = pct === 0 ? "¿0 %? Eres un ángel 😇" : pct <= 20 ? "Qué generosa… 🥹" : pct < 45 ? "Muy justa tú 🤔" : pct <= 55 ? "Lo dejamos a la suerte ⚖️"
+                : pct < 80 ? "Un poquito de ventaja, ¿eh? 😏" : pct <= 90 ? "Eso es hacer trampa… 😂" : pct < 100 ? "¿Seguro, seguro? 🤨" : "¿100 %? Descarada 😂";
+        prob.classList.toggle("dn-duda", pct > 90);
+        if (f !== ultFrase) { ultFrase = f; frase.textContent = f; frase.animate([{transform:"scale(.9)", opacity:.4},{transform:"none", opacity:1}],{duration:250}); }
+        prob.querySelector(".dn-p-num").style.setProperty("--k", pct / 100);
+      };
+      rango.addEventListener("input", () => { pintarProb(); try { navigator.vibrate && pct % 10 === 0 && navigator.vibrate(6); } catch(_){} });
+      pintarProb();
+      zona.append(lista, conf, prob, lanzar, planto);
       planto.onclick = () => { try { localStorage.setItem(CLAVE_DOBLE, JSON.stringify({plantado:true})); } catch(e){} resultado({plantado:true}); };
       lanzar.onclick = () => {
         if (!sel) return;
-        const gana = Math.random() < .5, st = {id: sel.id, txt: sel.texto, res: gana ? "x2" : "pierde"};
+        const gana = Math.random() * 100 < (100 - pct), st = {id: sel.id, txt: sel.texto, res: gana ? "x2" : "pierde", pct};
         try { localStorage.setItem(CLAVE_DOBLE, JSON.stringify(st)); } catch(e){}
         zona.innerHTML = ""; const esc = el("div","moneda-esc"), m = moneda(); esc.append(m); zona.append(esc, el("p","doble-conf","Cara o cruz…"));
         const vueltas = 7*360 + (gana ? 0 : 180);
@@ -6234,6 +6357,118 @@ window.ADV = (function(){
       meta("Pagadero en: el monte que tú elijas · Caduca: nunca"));
   };
 
+  /* ===================== SORPRESAS: HUEVO MISTERIOSO + CONTRASEÑA DEL RESUMEN ===================== */
+  function huevoEncontrado(){ try { return localStorage.getItem("adviento-huevo-" + ANIO) === "1"; } catch(e){ return false; } }
+  function huevoTexto(){ return (C.huevo && C.huevo.texto) || "Un día entero en el que tú mandas 👑 (y yo obedezco sin rechistar)"; }
+  ICONO_VALE.huevo = "🥚";
+  VALES_EXTRA.huevo = (v, fuerte, n, extra, meta) => {
+    const motas = el("div", "vh-motas");
+    for (let i = 0; i < 18; i++) { const m = el("i"); m.style.left = (Math.random() * 100) + "%"; m.style.top = (Math.random() * 100) + "%";
+      m.style.animationDelay = (-Math.random() * 3) + "s"; motas.append(m); }
+    v.append(motas, el("div", "v-cab", "🥚 VALE SECRETO · CLASIFICADO"), el("div", "vh-sello", "TOP SECRET"), fuerte,
+      meta("Encontrado por: la mejor detective · Válido 24 h · Sin quejas"));
+  };
+
+  // 5 toques seguidos al avión del mapa "El viaje hacia ti"
+  function activarHuevo(){
+    const av = viajeEl && viajeEl.querySelector(".avion");
+    if (!av) return setTimeout(activarHuevo, 700);
+    const zona = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    zona.setAttribute("r", "22"); zona.setAttribute("fill", "transparent"); av.prepend(zona);
+    av.style.cursor = "pointer"; av.style.pointerEvents = "all";
+    let toques = 0, t0 = 0;
+    av.addEventListener("click", e => {
+      e.stopPropagation();
+      const t = Date.now(); if (t - t0 > 2500) toques = 0; t0 = t; toques++;
+      const p = av.querySelector("path");
+      p.animate([{transform: "translate(-12px,-12px) rotate(0)"}, {transform: `translate(-12px,-12px) rotate(${toques % 2 ? 14 : -14}deg) scale(${1 + toques * .06})`}, {transform: "translate(-12px,-12px) rotate(0)"}],
+        {duration: 260, easing: "ease-out"});
+      try { navigator.vibrate && navigator.vibrate(8 + toques * 6); } catch(_){}
+      if (toques >= 5) { toques = 0; huevoSorpresa(); }
+    });
+  }
+  function huevoSorpresa(){
+    if (document.querySelector(".hv")) return;
+    const ya = huevoEncontrado();
+    const o = el("div", "hv");
+    o.innerHTML = `<div class="hv-in">
+        <small class="hv-kick">${ya ? "YA LO HABÍAS ENCONTRADO 😏" : "¿QUÉ ES ESTO…?"}</small>
+        <button type="button" class="hv-huevo" aria-label="Romper el huevo"><span class="hv-mitad a">🥚</span><span class="hv-pollito">🐣</span></button>
+        <p class="hv-toca">Tócalo para abrirlo</p>
+        <div class="hv-premio"></div>
+        <button type="button" class="hv-ok" hidden>Guardar en mi cartera 🤫</button>
+      </div>`;
+    document.body.append(o); document.body.classList.add("sin-scroll");
+    const huevo = o.querySelector(".hv-huevo"), premio = o.querySelector(".hv-premio"), ok = o.querySelector(".hv-ok"), toca = o.querySelector(".hv-toca");
+    let golpes = 0;
+    const cerrar = () => { o.animate([{opacity: 1}, {opacity: 0}], {duration: 300}).onfinish = () => { o.remove(); document.body.classList.remove("sin-scroll"); }; };
+    o.addEventListener("click", e => { if (e.target === o && !ok.hidden) cerrar(); });
+    huevo.onclick = () => {
+      if (o.classList.contains("abierto")) return;
+      golpes++; SFX.ctx(); SFX.ruido(.08, 900 + golpes * 300, 400, .25, "crujir"); try { navigator.vibrate && navigator.vibrate(20 * golpes); } catch(_){}
+      huevo.classList.remove("g1", "g2", "g3"); void huevo.offsetWidth; huevo.classList.add("g" + Math.min(3, golpes));
+      toca.textContent = golpes === 1 ? "Otra vez… 👀" : "¡Ya casi! 🔨";
+      if (golpes < 3) return;
+      o.classList.add("abierto"); toca.textContent = "";
+      try { localStorage.setItem("adviento-huevo-" + ANIO, "1"); } catch(_){}
+      SFX.acorde([523, 659, 784, 1047, 1319], .5, .07, 90);
+      premio.append(el("h2", null, "¡Huevo misterioso encontrado!"),
+        el("p", null, "Nadie te dijo que estaba aquí… y aun así lo has encontrado 🕵️‍♀️"),
+        crearVale("huevo", huevoTexto(), "🥚"));
+      ok.hidden = false; ok.onclick = cerrar;
+      const r = huevo.getBoundingClientRect(); estallido(o, r.left + r.width / 2, r.top + r.height / 2, 26, ["✨", "🥚", "🐣", "⭐", "💛"], 1.3);
+      actualizarCartera();
+    };
+  }
+  setTimeout(activarHuevo, 800);
+
+  // Contraseña para ver el resumen del 26 (te la da él en persona)
+  const normClave = t => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ]/g, "");
+  function resumenDesbloqueado(){
+    const cl = (C.resumen || {}).clave; if (!cl) return true;
+    try { return localStorage.getItem("adviento-resumenok-" + ANIO) === "1"; } catch(e){ return false; }
+  }
+  function abrirResumen(){ resumenDesbloqueado() ? resumenNojavidad() : candadoResumen(); }
+  function candadoResumen(){
+    if (document.querySelector(".rk")) return;
+    const cfg = C.resumen || {}, claves = [].concat(cfg.clave).map(normClave).filter(Boolean);
+    const o = el("div", "rk");
+    o.innerHTML = `<button type="button" class="rk-x" aria-label="Cerrar">✕</button>
+      <div class="rk-in">
+        <div class="rk-regalo"><span class="rk-caja">🎁</span><span class="rk-candado">🔒</span></div>
+        <small class="rk-kick">TU NOJAVIDAD 2026</small>
+        <h2>Ya está lista…</h2>
+        <p>…pero está cerrada con contraseña.<br>Y la contraseña te la doy yo, <b>en persona</b> 😏</p>
+        <form class="rk-form" autocomplete="off"><input type="text" class="rk-input" placeholder="Escribe la contraseña" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Contraseña">
+          <button type="submit" class="rk-btn">Abrir 🔓</button></form>
+        <p class="rk-msg" aria-live="polite"></p>
+        ${prueba ? `<p class="rk-prueba">Modo prueba · contraseña: <b>${String([].concat(cfg.clave)[0] || "").replace(/[&<>"]/g, "")}</b></p>` : ""}
+      </div>`;
+    document.body.append(o); document.body.classList.add("sin-scroll");
+    const inp = o.querySelector(".rk-input"), msg = o.querySelector(".rk-msg"), form = o.querySelector(".rk-form"), regalo = o.querySelector(".rk-regalo");
+    const cerrar = () => { o.animate([{opacity: 1}, {opacity: 0}], {duration: 300}).onfinish = () => { o.remove(); if (!document.querySelector(".rs,.vd,.ck")) document.body.classList.remove("sin-scroll"); }; };
+    o.querySelector(".rk-x").onclick = cerrar;
+    const FALLOS = ["Casi… pero no 😅", "Esa no es 🙈", "Pídemela, que la tengo yo 😏", "¿Has probado a darme un beso primero? 😘", "Nop. Mírame a los ojos y pídemela 👀"];
+    let fallos = 0;
+    form.onsubmit = async e => {
+      e.preventDefault(); SFX.ctx();
+      const v = normClave(inp.value); if (!v) { inp.focus(); return; }
+      if (claves.includes(v)) {
+        try { localStorage.setItem("adviento-resumenok-" + ANIO, "1"); } catch(_){}
+        inp.blur(); o.classList.add("ok"); msg.textContent = "¡Correcta! 🎉";
+        SFX.acorde([523, 659, 784, 1047], .5, .07, 90); try { navigator.vibrate && navigator.vibrate([30, 50, 30, 50, 120]); } catch(_){}
+        const r = regalo.getBoundingClientRect(); estallido(o, r.left + r.width / 2, r.top + r.height / 2, 28, ["✨", "🎉", "❤️", "⭐"], 1.3);
+        await esperar(1500); o.remove(); resumenNojavidad();
+      } else {
+        msg.textContent = FALLOS[fallos % FALLOS.length] + (fallos >= 2 && cfg.pista ? `\nPista: ${cfg.pista}` : ""); fallos++;
+        form.animate([{transform: "translateX(0)"}, {transform: "translateX(-10px)"}, {transform: "translateX(10px)"}, {transform: "translateX(-6px)"}, {transform: "none"}], {duration: 350});
+        SFX.tono(180, .18, .08); try { navigator.vibrate && navigator.vibrate(160); } catch(_){}
+        inp.select();
+      }
+    };
+    setTimeout(() => inp.focus(), 400);
+  }
+
   /* ===================== 25–26 DIC: CHECK-IN ONLINE Y VUELO EN DIRECTO ===================== */
   const DIR = Object.assign({vuelo: "NJ2612", embarque: "07:05", salida: "07:35", puerta: "B26", asientoDefecto: "14A", km: 800, mensajes: []}, C.directo || {});
   const horaVuelo = h => Date.parse(`${VUELO.fecha}T${h}:00+01:00`);
@@ -6624,8 +6859,9 @@ window.ADV = (function(){
     R.juegos = Object.keys(C.dias || {}).map(Number).filter(k => { const v = J(`adviento-juego-${ANIO}-${k}`, null); return v && v.ganado; }).length;
     const vales = valesDesbloqueados().filter(v => !v.pendiente);
     R.vales = vales;
-    const dn = leerDoble(); if (dn && dn.id) { const v = valesDesbloqueados().find(x => x.id === dn.id); R.doble = {res: dn.res, texto: v ? v.texto : ""}; }
+    const dn = leerDoble(); if (dn && dn.id) { const v = valesDesbloqueados().find(x => x.id === dn.id); R.doble = {res: dn.res, texto: v ? v.texto : "", pct: dn.pct}; }
     R.arbol = arbolEncontrada();
+    R.huevo = huevoEncontrado();
     const ck = J(`adviento-checkin-${ANIO}`, null); if (ck && !ck.tarde) R.asiento = ck.asiento;
     R.besosVuelo = +J(`adviento-besosvuelo-${ANIO}`, 0) || 0;
     return R;
@@ -6678,6 +6914,11 @@ window.ADV = (function(){
     if (rec.length) S.push({cls: "rs-records", dur: 3000 + rec.length * 900, html: `<small class="rs-kicker a1">TUS RÉCORDS</small>
       <h2 class="a2">Lo que has<br>conseguido 🏆</h2>
       <ul class="rs-lista">${rec.map(([e, b, t], i) => `<li style="--d:${700 + i * 450}ms"><span>${e}</span><div><b>${esc(b)}</b><small>${esc(t)}</small></div></li>`).join("")}</ul>`});
+    // 3b · huevo misterioso
+    S.push({cls: "rs-huevo", dur: 6000, html: `<small class="rs-kicker a1">MISIÓN SECRETA</small>
+      <h2 class="a2">🥚 Huevo misterioso</h2>
+      <div class="rs-check a3 ${R.huevo ? "si" : "no"}"><span class="rs-caja-check"><i>✓</i></span><b>${R.huevo ? "Encontrado" : "No encontrado"}</b></div>
+      <p class="rs-frase a4">${R.huevo ? "Nadie te dijo dónde estaba y lo encontraste. Eres una detective 🕵️‍♀️" : "Estaba escondido en el avión del mapa…<br>Aún estás a tiempo: tócalo 5 veces 😏"}</p>`});
     // 4 · cocina y pelis
     if (R.maki || R.pelis) {
       const ING = {salmon: "🐟 salmón", aguacate: "🥑 aguacate", queso: "🧀 queso crema", pepino: "🥒 pepino", langostino: "🍤 langostino", mango: "🥭 mango"};
@@ -6699,10 +6940,20 @@ window.ADV = (function(){
     const suerte = [];
     if (R.gordo) suerte.push(["🎟️", `El Gordo: Nº ${R.gordo}`, "una ruta de montaña conmigo"]);
     if (R.dorada) suerte.push(["🌠", "La galleta dorada", "un deseo para 2027, el que tú quieras"]);
-    if (R.doble) suerte.push([R.doble.res === "x2" ? "🎲" : "😈", R.doble.res === "x2" ? "Doble o nada: ¡×2!" : "Doble o nada: 😈", R.doble.res === "x2" ? `duplicaste: ${R.doble.texto}` : `ahora me lo debes tú: ${R.doble.texto}`]);
+    if (R.doble) suerte.push([R.doble.res === "x2" ? "🎲" : "😈", R.doble.res === "x2" ? "Doble o nada: ¡×2!" : "Doble o nada: 😈", (R.doble.res === "x2" ? `duplicaste: ${R.doble.texto}` : `ahora me lo debes tú: ${R.doble.texto}`) + (R.doble.pct != null ? ` (apostaste un ${R.doble.pct} % a tu favor)` : "")]);
     if (suerte.length) S.push({cls: "rs-suerte", dur: 3200 + suerte.length * 1100, html: `<small class="rs-kicker a1">LA SUERTE</small>
       <h2 class="a2">Este diciembre<br>has tenido suerte 🍀</h2>
       <ul class="rs-lista">${suerte.map(([e, b, t], i) => `<li style="--d:${700 + i * 550}ms"><span>${e}</span><div><b>${esc(b)}</b><small>${esc(t)}</small></div></li>`).join("")}</ul>`});
+    // 6b · la confesión de la moneda
+    if (R.doble && R.doble.pct != null) {
+      const pc = R.doble.pct, real = 100 - pc;
+      const frase = pc >= 60 ? "La avaricia rompe el saco 😏" : pc <= 40 ? `Por ser tan buena, el universo te dio un ${real} %. Te quiero por cosas así 😇` : "Ni buena ni mala: justa. Muy tú ⚖️";
+      S.push({cls: "rs-confesion", dur: 8000, html: `<small class="rs-kicker a1">UNA CONFESIÓN 🤫</small>
+        <h2 class="a2">La moneda del día 23<br>estaba trucada 😈</h2>
+        <div class="rs-trampa a3"><small>Tú elegiste</small><b class="rs-tachado">${pc} %</b><small>de que saliera ×2</small></div>
+        <div class="rs-trampa real a4"><small>En realidad tenías</small><b>${real} %</b></div>
+        <p class="rs-frase a5">${frase}</p>`});
+    }
     // 7 · abrazos
     if (R.abrazos) S.push({cls: "rs-abrazos", dur: 7000, html: `<small class="rs-kicker a1">LA HUCHA DE ABRAZOS</small>
       <div class="rs-km a2"><span class="rs-n">800</span> km</div>
@@ -6776,11 +7027,11 @@ window.ADV = (function(){
   }
   /* se lanza al aterrizar (o con ?probar&resumen), cuando ya no está la intro del avión */
   function programarResumen(llegada){
-    if (llegada) { const b = el("button", "btn-oro rs-boton-llegada", "✨ Ver tu Nojavidad 2026"); b.type = "button"; b.onclick = () => resumenNojavidad();
+    if (llegada) { const b = el("button", "btn-oro rs-boton-llegada", resumenDesbloqueado() ? "✨ Ver tu Nojavidad 2026" : "🔒 Ver tu Nojavidad 2026"); b.type = "button"; b.onclick = () => abrirResumen();
       const cont = llegada.querySelector(".llegada-botones"); if (cont) cont.prepend(b); }
     let visto = false; try { visto = localStorage.getItem(`adviento-resumen-${ANIO}`) === "1"; } catch(e){}
     if (visto && !params.has("resumen")) return;
-    const esperarIntro = () => { if (document.querySelector(".intro")) return setTimeout(esperarIntro, 300); setTimeout(resumenNojavidad, 600); };
+    const esperarIntro = () => { if (document.querySelector(".intro")) return setTimeout(esperarIntro, 300); setTimeout(abrirResumen, 600); };
     setTimeout(esperarIntro, 400);
   }
 
